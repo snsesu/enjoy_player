@@ -221,7 +221,7 @@ class _ContinueCover extends ConsumerWidget {
             child: ColoredBox(
               color: Colors.white.withValues(alpha: 0.22),
               child: FractionallySizedBox(
-                alignment: Alignment.centerLeft,
+                alignment: AlignmentDirectional.centerStart,
                 widthFactor: progress,
                 child: const ColoredBox(color: Colors.white),
               ),

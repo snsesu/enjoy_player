@@ -28,7 +28,7 @@ class CaptureTextFallback extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Align(
-          alignment: Alignment.centerLeft,
+          alignment: AlignmentDirectional.centerStart,
           child: EnjoyButton.ghost(
             onPressed: onBack,
             icon: EnjoyIcons.mic,

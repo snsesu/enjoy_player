@@ -96,7 +96,7 @@ class BalanceToCredits extends ConsumerWidget {
               children: [
                 body,
                 SizedBox(height: EnjoyThemeTokens.of(context).space16),
-                Align(alignment: Alignment.centerRight, child: cta),
+                Align(alignment: AlignmentDirectional.centerEnd, child: cta),
               ],
             );
           },

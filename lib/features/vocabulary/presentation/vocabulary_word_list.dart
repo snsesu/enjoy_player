@@ -195,7 +195,7 @@ class VocabularyWordRow extends ConsumerWidget {
         border: last ? null : Border(bottom: BorderSide(color: t.line)),
       ),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(22, 14, 16, 14),
+        padding: const EdgeInsetsDirectional.fromSTEB(22, 14, 16, 14),
         child: isCompact
             ? Row(
                 children: [
@@ -212,7 +212,7 @@ class VocabularyWordRow extends ConsumerWidget {
                   SizedBox(
                     width: 120,
                     child: Align(
-                      alignment: Alignment.centerLeft,
+                      alignment: AlignmentDirectional.centerStart,
                       child: _StatusChip(status: item.status),
                     ),
                   ),
