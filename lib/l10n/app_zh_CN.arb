@@ -1622,7 +1622,6 @@
   "progressDurationMinutesSeconds": "{minutes} 分 {seconds} 秒",
   "progressDurationSeconds": "{seconds} 秒",
   "progressHistoryTitle": "最近活动",
-  "progressHistoryEmpty": "你的录音、听写和单词复习会显示在这里。",
   "progressHistoryRecording": "录音",
   "progressHistoryDictation": "听写",
   "progressHistoryReview": "单词复习",

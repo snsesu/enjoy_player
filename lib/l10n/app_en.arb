@@ -2486,7 +2486,6 @@
   "@progressDurationSeconds": {"placeholders": {"seconds": {"type": "int"}}},
   "progressHistoryTitle": "Recent activity",
   "@progressHistoryTitle": {"description": "Heading over the newest practice rows on the Progress board."},
-  "progressHistoryEmpty": "Your recordings, dictations, and word reviews will show up here.",
   "progressHistoryRecording": "Recording",
   "@progressHistoryRecording": {"description": "History row label for a pronunciation take."},
   "progressHistoryDictation": "Dictation",

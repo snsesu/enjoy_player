@@ -1493,7 +1493,6 @@
   "progressDurationMinutesSeconds": "{minutes} دقیقه و {seconds} ثانیه",
   "progressDurationSeconds": "{seconds} ثانیه",
   "progressHistoryTitle": "فعالیت‌های اخیر",
-  "progressHistoryEmpty": "ضبط‌ها، دیکته‌ها و مرور واژه‌های شما اینجا نمایش داده می‌شود.",
   "progressHistoryRecording": "ضبط",
   "progressHistoryDictation": "دیکته",
   "progressHistoryReview": "مرور واژه",
