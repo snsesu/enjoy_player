@@ -106,7 +106,9 @@ class EditorialHeader extends StatelessWidget {
               padding ??
               EdgeInsets.fromLTRB(horizontal, top, horizontal, bottom),
           child: Align(
-            alignment: Alignment.centerLeft,
+            // Directional so hub/form headers hug the RTL start edge in
+            // Persian instead of the physical left.
+            alignment: AlignmentDirectional.centerStart,
             child: ConstrainedBox(
               constraints: BoxConstraints(
                 maxWidth: titleMaxWidth ?? double.infinity,

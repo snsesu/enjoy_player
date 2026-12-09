@@ -368,7 +368,9 @@ class _ActivityCard extends StatelessWidget {
             Text(
               l10n.progressToday,
               style: tt.bodySmall?.copyWith(fontSize: 12, color: t.ink3),
-              textAlign: TextAlign.end,
+              // The painter always draws the newest day at the physical right,
+              // so the caption stays physically right in RTL too.
+              textAlign: TextAlign.right,
             ),
           ],
         ),
