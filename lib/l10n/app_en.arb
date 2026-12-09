@@ -2479,11 +2479,17 @@
   "progressToday": "Today",
   "@progressToday": {"description": "Label for the current day in the activity chart."},
   "progressDurationHoursMinutes": "{hours}h {minutes}m",
-  "@progressDurationHoursMinutes": {"placeholders": {"hours": {"type": "int"}, "minutes": {"type": "int"}}},
+  "@progressDurationHoursMinutes": {"placeholders": {
+      "hours": {"type": "int", "format": "decimalPattern"},
+      "minutes": {"type": "int", "format": "decimalPattern"}
+    }},
   "progressDurationMinutesSeconds": "{minutes}m {seconds}s",
-  "@progressDurationMinutesSeconds": {"placeholders": {"minutes": {"type": "int"}, "seconds": {"type": "int"}}},
+  "@progressDurationMinutesSeconds": {"placeholders": {
+      "minutes": {"type": "int", "format": "decimalPattern"},
+      "seconds": {"type": "int", "format": "decimalPattern"}
+    }},
   "progressDurationSeconds": "{seconds}s",
-  "@progressDurationSeconds": {"placeholders": {"seconds": {"type": "int"}}},
+  "@progressDurationSeconds": {"placeholders": {"seconds": {"type": "int", "format": "decimalPattern"}}},
   "progressHistoryTitle": "Recent activity",
   "@progressHistoryTitle": {"description": "Heading over the newest practice rows on the Progress board."},
   "progressHistoryRecording": "Recording",
