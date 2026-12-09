@@ -17,10 +17,14 @@ export 'package:enjoy_player/core/application/language_descriptor.dart'
     show kLanguageTagAliases, normalizeLanguageAlias, primaryLanguageSubtag;
 
 /// Default UI locale when none is stored and not overridden by profile.
-const Locale kAppDefaultDisplayLocale = Locale('zh', 'CN');
+///
+/// Persian is the app's first-run UI language; [kAppDisplayLocales] keeps the
+/// English and Chinese interfaces reachable from the same picker.
+const Locale kAppDefaultDisplayLocale = Locale('fa');
 
 /// Selectable app UI locales (Material [Locale] → BCP-47 via [localeToBcp47]).
 const List<Locale> kAppDisplayLocales = <Locale>[
+  Locale('fa'),
   Locale('en', 'US'),
   Locale('zh', 'CN'),
 ];

@@ -39,6 +39,10 @@ class AppearanceLanguageSectionBody extends ConsumerWidget {
         final native = state.effectiveNativeLanguage;
         final nativeChoices = allowedNativeTags(learn);
         String labelForTag(String tag) => focusLanguageLabel(l10n, tag);
+        // Display (interface) languages have their own labels: Persian is
+        // interface-only and has no focus/native descriptor row.
+        String displayLabelForTag(String tag) =>
+            displayLanguageLabel(l10n, tag);
         final nativeLocked = nativeChoices.length <= 1;
 
         return Column(
@@ -82,14 +86,14 @@ class AppearanceLanguageSectionBody extends ConsumerWidget {
               leadingIcon: EnjoyIcons.language,
               title: l10n.settingsAppearanceDisplayLanguage,
               subtitle: langSubtitle,
-              valueBadge: SettingsValuePill(label: labelForTag(displayLang)),
+              valueBadge: SettingsValuePill(label: displayLabelForTag(displayLang)),
               showChevron: true,
               onTap: () async {
                 final opts = <LanguageChoiceOption>[
                   for (final loc in kAppDisplayLocales)
                     LanguageChoiceOption(
                       value: localeToBcp47(loc),
-                      label: labelForTag(localeToBcp47(loc)),
+                      label: displayLabelForTag(localeToBcp47(loc)),
                     ),
                 ];
                 final picked = await showLanguageChoiceSheet(

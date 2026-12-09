@@ -164,6 +164,21 @@ flutter:
       fonts:
         - asset: assets/fonts/google_fonts/NotoSans-Regular.ttf
           weight: 400
+    # Persian / Arabic-script UI face (Vazirmatn, OFL — see
+    # assets/fonts/vazirmatn/OFL-Vazirmatn.txt). Declared as a real family and
+    # appended to the CJK fallback lists in typography.dart, so Persian glyphs
+    # resolve on every platform without relying on an installed Arabic face
+    # (Linux desktop builds ship none) while Latin and CJK keep Geist / Noto.
+    - family: Vazirmatn
+      fonts:
+        - asset: assets/fonts/vazirmatn/Vazirmatn-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/vazirmatn/Vazirmatn-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/vazirmatn/Vazirmatn-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/vazirmatn/Vazirmatn-Bold.ttf
+          weight: 700
     - family: PhosphorRegular
       fonts:
         - asset: assets/fonts/phosphor/Phosphor-Regular.ttf

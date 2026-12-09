@@ -309,7 +309,14 @@ class AuthCtrl extends _$AuthCtrl {
     if (cur is! AuthSignedIn) return;
     final tag = locale?.toLanguageTag();
     if (tag == null) return;
-    await updateProfile(UpdateProfileRequest(locale: tag));
+    try {
+      await updateProfile(UpdateProfileRequest(locale: tag));
+    } catch (e, st) {
+      // The interface locale is a client preference: it is already stored on
+      // this device, so a backend that does not know a locale tag yet (Persian
+      // is new) must not surface as a picker failure.
+      _log.warning('auth: locale sync to server failed for $tag', e, st);
+    }
   }
 
   void _cancelPkceTimeout() {

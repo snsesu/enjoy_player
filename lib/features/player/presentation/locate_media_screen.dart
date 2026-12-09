@@ -3,6 +3,7 @@
 library;
 
 import 'package:enjoy_player/core/theme/enjoy_icons.dart';
+import 'package:enjoy_player/core/theme/widgets/enjoy_subpage_app_bar.dart';
 import 'package:cross_file/cross_file.dart';
 import 'package:enjoy_player/core/presentation/loading_icon.dart';
 import 'package:file_picker/file_picker.dart';
@@ -96,7 +97,7 @@ class _LocateMediaScreenState extends ConsumerState<LocateMediaScreen> {
       appBar: AppBar(
         leading: IconButton(
           tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-          icon: const Icon(EnjoyIcons.back),
+          icon: const EnjoyBackIcon(),
           onPressed: _working ? null : () => context.pop(),
         ),
         title: Text(l10n.mediaLocateTitle),

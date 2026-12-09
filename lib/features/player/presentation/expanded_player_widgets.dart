@@ -9,6 +9,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'package:enjoy_player/core/platform/linux_platform_availability.dart';
 import 'package:enjoy_player/core/theme/enjoy_icons.dart';
+import 'package:enjoy_player/core/theme/widgets/enjoy_subpage_app_bar.dart';
 import 'package:enjoy_player/core/theme/enjoy_tokens.dart';
 import 'package:enjoy_player/core/theme/widgets/skeleton.dart';
 import 'package:enjoy_player/core/utils/local_thumbnail.dart'
@@ -108,10 +109,12 @@ class _LoadingTopBar extends ConsumerWidget {
         border: Border(bottom: BorderSide(color: t.line)),
       ),
       child: Align(
-        alignment: Alignment.centerLeft,
+        // Directional: the collapse affordance sits on the leading edge, which
+        // is the right edge under RTL.
+        alignment: AlignmentDirectional.centerStart,
         child: IconButton(
           tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-          icon: const Icon(EnjoyIcons.back, size: 20),
+          icon: EnjoyBackIcon(color: t.ink2),
           color: t.ink2,
           onPressed: () => unawaited(collapseExpandedPlayer(ref, context)),
         ),

@@ -78,6 +78,31 @@ class EnjoySubpageAppBar extends StatelessWidget
   }
 }
 
+/// The default back chevron, mirrored under RTL.
+///
+/// Chevrons are directional glyphs: under `TextDirection.rtl` "back" points
+/// right. Every back affordance that draws [EnjoyIcons.back] itself (AppBar
+/// leading buttons, the collapsed-player top bar) uses this instead of a bare
+/// [Icon] so the mirroring rule lives in exactly one place.
+class EnjoyBackIcon extends StatelessWidget {
+  const EnjoyBackIcon({super.key, this.size = 20, this.color});
+
+  final double size;
+  final Color? color;
+
+  @override
+  Widget build(BuildContext context) {
+    final glyph = Icon(
+      EnjoyIcons.back,
+      size: size,
+      color: color ?? Theme.of(context).colorScheme.onSurface,
+    );
+    return Directionality.of(context) == TextDirection.rtl
+        ? Transform.flip(flipX: true, child: glyph)
+        : glyph;
+  }
+}
+
 /// Quiet chevron back control used by subpage chrome and floating player UI.
 class EnjoyBackButton extends StatelessWidget {
   const EnjoyBackButton({super.key, required this.onPressed, this.icon});
@@ -92,6 +117,11 @@ class EnjoyBackButton extends StatelessWidget {
     final t = EnjoyThemeTokens.of(context);
     final cs = Theme.of(context).colorScheme;
     final tooltip = MaterialLocalizations.of(context).backButtonTooltip;
+    // A caller-supplied [icon] carries its own intent (e.g. a collapse
+    // chevron), so only the default back chevron is mirrored for RTL.
+    final glyph = icon == null
+        ? EnjoyBackIcon(color: cs.onSurface)
+        : Icon(icon, size: 20, color: cs.onSurface);
     return Center(
       child: Tooltip(
         message: tooltip,
@@ -103,13 +133,7 @@ class EnjoyBackButton extends StatelessWidget {
           child: SizedBox(
             width: 36,
             height: 36,
-            child: Center(
-              child: Icon(
-                icon ?? EnjoyIcons.back,
-                size: 20,
-                color: cs.onSurface,
-              ),
-            ),
+            child: Center(child: glyph),
           ),
         ),
       ),

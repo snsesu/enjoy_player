@@ -14,6 +14,7 @@ import 'package:enjoy_player/core/notices/app_notice.dart';
 import 'package:enjoy_player/core/presentation/language_labels.dart';
 import 'package:enjoy_player/core/riverpod/async_value_x.dart';
 import 'package:enjoy_player/core/routing/player_navigation.dart';
+import 'package:enjoy_player/core/text/bidi_text_direction.dart';
 import 'package:enjoy_player/core/theme/enjoy_icons.dart';
 import 'package:enjoy_player/core/theme/enjoy_tokens.dart';
 import 'package:enjoy_player/core/theme/typography.dart';
@@ -618,9 +619,14 @@ class _InspirationChip extends StatelessWidget {
           borderRadius: BorderRadius.circular(t.radiusFull),
           border: Border.all(color: t.line),
         ),
-        child: Text(
-          label,
-          style: Theme.of(context).textTheme.bodySmall?.copyWith(color: t.ink),
+        // Inspiration chips are example *content* (English sentences in the
+        // Persian UI), so they follow their own direction, not the interface's.
+        child: contentDirectionality(
+          text: label,
+          child: Text(
+            label,
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(color: t.ink),
+          ),
         ),
       ),
     );

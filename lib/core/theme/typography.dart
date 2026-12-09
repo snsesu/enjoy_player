@@ -15,6 +15,15 @@ import 'package:material_ui/material_ui.dart';
 
 /// Bundled multi-weight families declared in `pubspec.yaml` (ADR-0095).
 const String kGeistFamily = 'Geist';
+
+/// Bundled Persian / Arabic-script UI face (Vazirmatn, OFL).
+///
+/// Persian is an interface locale, so every UI text style needs an
+/// Arabic-script fallback: none of the Latin faces above cover U+0600–U+06FF,
+/// and Linux desktop builds ship no system Arabic face at all. Listing the
+/// family name costs nothing on platforms that never render Persian — the
+/// engine only consults a fallback for glyphs the primary family lacks.
+const String kVazirmatnFamily = 'Vazirmatn';
 const String kGeistMonoFamily = 'GeistMono';
 const String kLiterataFamily = 'Literata';
 const String kNotoSansFamily = 'NotoSans';
@@ -66,6 +75,7 @@ const List<String> kCjkNotoSansFallbacks = [
 /// [kCjkNotoSansFallbacks]; [kGeistFamily] is bundled, so naming it costs
 /// nothing.
 const List<String> _kTranscriptCjkSerifFallbacks = [
+  kVazirmatnFamily,
   ...kCjkNotoSerifFallbacks,
   ...kCjkSerifFallbacks,
 ];
@@ -73,6 +83,7 @@ const List<String> _kTranscriptCjkSerifFallbacks = [
 const List<String> _kTranscriptCjkSansFallbacks = [
   ...kCjkNotoSansFallbacks,
   kGeistFamily,
+  kVazirmatnFamily,
   ...kCjkSansFallbacks,
 ];
 
@@ -85,7 +96,11 @@ TextStyle _withCjkFallbacks(TextStyle style, {required bool serif}) {
 }
 
 TextStyle? _ui(TextStyle? s) => s?.copyWith(
-  fontFamilyFallback: [...?s.fontFamilyFallback, ...kCjkSansFallbacks],
+  fontFamilyFallback: [
+    ...?s.fontFamilyFallback,
+    kVazirmatnFamily,
+    ...kCjkSansFallbacks,
+  ],
 );
 
 TextStyle _display(
@@ -96,7 +111,7 @@ TextStyle _display(
 }) {
   return TextStyle(
     fontFamily: kLiterataFamily,
-    fontFamilyFallback: kCjkSerifFallbacks,
+    fontFamilyFallback: [kVazirmatnFamily, ...kCjkSerifFallbacks],
     fontSize: size,
     fontWeight: FontWeight.w500,
     height: height,

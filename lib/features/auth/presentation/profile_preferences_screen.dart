@@ -57,6 +57,11 @@ class _ProfilePreferencesScreenState
   String _languageOptionLabel(AppLocalizations l10n, String tag) =>
       focusLanguageLabel(l10n, tag);
 
+  /// Display (interface) languages use their own labels — Persian is a
+  /// display-only locale with no focus/native descriptor row.
+  String _displayLanguageOptionLabel(AppLocalizations l10n, String tag) =>
+      displayLanguageLabel(l10n, tag);
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -129,7 +134,7 @@ class _ProfilePreferencesScreenState
                                   for (final loc in kAppDisplayLocales)
                                     (
                                       localeToBcp47(loc),
-                                      _languageOptionLabel(
+                                      _displayLanguageOptionLabel(
                                         l10n,
                                         localeToBcp47(loc),
                                       ),

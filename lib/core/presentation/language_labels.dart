@@ -71,6 +71,22 @@ String focusLanguageLabel(AppLocalizations l10n, String tag) {
   return tag;
 }
 
+/// User-visible label for an app **display** (interface) language tag.
+///
+/// The display-language picker iterates [kAppDisplayLocales], which includes
+/// Persian. Persian is an interface locale only — it is deliberately absent
+/// from the learning/native descriptor table — so it cannot go through
+/// [focusLanguageLabel] (that seam throws for tags with no descriptor row).
+/// Every other display tag falls back to the focus labels so the existing
+/// English/Chinese wording is unchanged.
+String displayLanguageLabel(AppLocalizations l10n, String tag) {
+  switch (normalizeBcp47Tag(tag)) {
+    case 'fa':
+      return l10n.settingsLanguageOptionFa;
+  }
+  return focusLanguageLabel(l10n, tag);
+}
+
 /// Options for focus learning language picker.
 List<LanguageChoiceEntry> focusLanguageChoices(AppLocalizations l10n) {
   return kSupportedFocusLanguageTags

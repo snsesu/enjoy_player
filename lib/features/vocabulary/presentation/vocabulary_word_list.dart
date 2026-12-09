@@ -12,6 +12,7 @@ import 'package:enjoy_player/core/interaction/enjoy_pressable.dart';
 import 'package:enjoy_player/core/presentation/language_labels.dart';
 import 'package:enjoy_player/core/riverpod/async_value_x.dart';
 import 'package:enjoy_player/core/theme/enjoy_icons.dart';
+import 'package:enjoy_player/core/text/bidi_text_direction.dart';
 import 'package:enjoy_player/core/theme/enjoy_tokens.dart';
 import 'package:enjoy_player/core/theme/typography.dart';
 import 'package:enjoy_player/core/theme/widgets/enjoy_filter_pill.dart';
@@ -131,24 +132,32 @@ class VocabularyWordRow extends ConsumerWidget {
     final word = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          item.word,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: enjoyDisplayStyle(
-            context,
-            size: 20,
-            color: t.ink,
-            height: 1.2,
+        // Word and captured context are study content (usually the learning
+        // language), so they keep their own direction in the Persian UI.
+        contentDirectionality(
+          text: item.word,
+          child: Text(
+            item.word,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: enjoyDisplayStyle(
+              context,
+              size: 20,
+              color: t.ink,
+              height: 1.2,
+            ),
           ),
         ),
         if (context0 != null && context0.isNotEmpty) ...[
           const SizedBox(height: 5),
-          Text(
-            context0,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: tt.bodySmall?.copyWith(fontSize: 13, color: t.ink3),
+          contentDirectionality(
+            text: context0,
+            child: Text(
+              context0,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: tt.bodySmall?.copyWith(fontSize: 13, color: t.ink3),
+            ),
           ),
         ],
       ],

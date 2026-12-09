@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:enjoy_player/core/interaction/enjoy_tappable.dart';
+import 'package:enjoy_player/core/text/bidi_text_direction.dart';
 import 'package:enjoy_player/core/theme/enjoy_tokens.dart';
 import 'package:enjoy_player/core/theme/typography.dart';
 import 'package:enjoy_player/core/theme/widgets/enjoy_card.dart';
@@ -282,14 +283,19 @@ class _FlashcardBack extends StatelessWidget {
                   child: Row(
                     children: [
                       Expanded(
-                        child: Text(
-                          item.word,
-                          style: type.displaySerifStyle.copyWith(
-                            fontSize: 22,
-                            fontWeight: FontWeight.w500,
-                            letterSpacing: -0.3,
-                            height: 1.15,
-                            color: cs.onSurface,
+                        // Flashcard front: study content follows its own
+                        // direction, not the interface language's.
+                        child: contentDirectionality(
+                          text: item.word,
+                          child: Text(
+                            item.word,
+                            style: type.displaySerifStyle.copyWith(
+                              fontSize: 22,
+                              fontWeight: FontWeight.w500,
+                              letterSpacing: -0.3,
+                              height: 1.15,
+                              color: cs.onSurface,
+                            ),
                           ),
                         ),
                       ),

@@ -4,6 +4,7 @@ library;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:enjoy_player/core/text/bidi_text_direction.dart';
 import 'package:enjoy_player/core/theme/enjoy_icons.dart';
 import 'package:enjoy_player/core/theme/enjoy_tokens.dart';
 import 'package:enjoy_player/core/theme/typography.dart';
@@ -234,22 +235,28 @@ class TranscriptTileText extends StatelessWidget {
             child: secondaryWidget,
           );
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        blurredPrimary,
-        if (blurredSecondary != null) ...[
-          SizedBox(
-            height: loopActive
-                ? metrics.loopSecondaryTopGap
-                : metrics.secondaryTopGap,
-          ),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [Expanded(child: blurredSecondary)],
-          ),
+    // The line is media-language content, not interface chrome: an English
+    // line inside the Persian UI keeps LTR order (punctuation, parens, the
+    // auto-translate icon) while a Persian line stays RTL.
+    return contentDirectionality(
+      text: primaryPlain,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          blurredPrimary,
+          if (blurredSecondary != null) ...[
+            SizedBox(
+              height: loopActive
+                  ? metrics.loopSecondaryTopGap
+                  : metrics.secondaryTopGap,
+            ),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [Expanded(child: blurredSecondary)],
+            ),
+          ],
         ],
-      ],
+      ),
     );
   }
 }

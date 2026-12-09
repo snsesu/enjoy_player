@@ -196,7 +196,11 @@ class _SentenceRulerState extends ConsumerState<SentenceRuler> {
       onExit: (_) => _setHovered(false),
       child: SizedBox(
         height: t.rulerHitHeight,
+        // A media timeline is time-ordered, not reading-ordered: the elapsed
+        // label, the track, and the total label keep left-to-right order under
+        // RTL too, because the hit math below is `dx / width` (left → right).
         child: Row(
+          textDirection: TextDirection.ltr,
           children: [
             ValueListenableBuilder<String>(
               valueListenable: _elapsedText,

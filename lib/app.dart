@@ -131,7 +131,12 @@ class _EnjoyAppState extends ConsumerState<EnjoyApp>
         theme: theme,
         darkTheme: darkTheme ?? theme,
         themeMode: themeMode,
-        locale: prefs?.locale,
+        // Persian is this build's first-run interface language, so the app
+        // resolves to [AppPreferencesState.effectiveDisplayLocale] instead of
+        // letting the device locale pick the UI language. An explicit choice
+        // in Settings → Appearance & Language always wins because it is the
+        // stored `locale` that `effectiveDisplayLocale` prefers.
+        locale: prefs?.effectiveDisplayLocale,
         localizationsDelegates: _fallbackLocalizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         routerConfig: router,
