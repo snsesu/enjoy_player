@@ -11,6 +11,7 @@ import 'package:go_router/go_router.dart';
 
 import 'package:enjoy_player/core/format/cached_date_format.dart';
 import 'package:enjoy_player/core/format/cached_number_format.dart';
+import 'package:enjoy_player/core/format/practice_duration.dart';
 import 'package:enjoy_player/core/layout/enjoy_page_kind.dart';
 import 'package:enjoy_player/core/theme/enjoy_icons.dart';
 import 'package:enjoy_player/core/theme/enjoy_tokens.dart';
@@ -195,20 +196,6 @@ String _percent(BuildContext context, double value) {
   return '${cachedDecimalPattern(locale).format(value.round())}%';
 }
 
-/// Localized practice duration (`2h 5m` → `۲ ساعت و ۵ دقیقه`).
-String _duration(AppLocalizations l10n, int milliseconds) {
-  final seconds = milliseconds ~/ 1000;
-  final minutes = seconds ~/ 60;
-  final hours = minutes ~/ 60;
-  if (hours > 0) {
-    return l10n.progressDurationHoursMinutes(hours, minutes % 60);
-  }
-  if (minutes > 0) {
-    return l10n.progressDurationMinutesSeconds(minutes, seconds % 60);
-  }
-  return l10n.progressDurationSeconds(seconds);
-}
-
 class _StreakCard extends StatelessWidget {
   const _StreakCard({required this.snapshot});
 
@@ -296,7 +283,7 @@ class _PracticeTimeCard extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    _duration(l10n, snapshot.totalRecordingDurationMs),
+                    formatPracticeDuration(l10n, snapshot.totalRecordingDurationMs),
                     style: enjoyDisplayStyle(
                       context,
                       size: 24,

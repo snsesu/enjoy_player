@@ -124,6 +124,11 @@ flutter:
     # fallbacks stay on-demand runtime fetches (~40 MB, platform fonts cover
     # offline). OFL-*.txt carry each family's license.
     - assets/fonts/google_fonts/
+    # OFL notice for the vendored Vazirmatn (fa) faces declared under `fonts:`
+    # below. Only the license text is declared as an asset: the TTFs are
+    # already bundled by the font declaration, and declaring the whole
+    # directory would ship a second copy of them.
+    - assets/fonts/vazirmatn/OFL-Vazirmatn.txt
     # Vendored eSpeak-NG voices/dicts; extracted to disk on Android at startup
     # (espeak_android_provisioner) because eSpeak fopens real files.
     # Flutter does not recurse: each directory needs its own entry or `lang/`

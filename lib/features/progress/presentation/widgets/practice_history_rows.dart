@@ -7,6 +7,7 @@ library;
 import 'package:material_ui/material_ui.dart';
 
 import 'package:enjoy_player/core/format/cached_number_format.dart';
+import 'package:enjoy_player/core/format/practice_duration.dart';
 import 'package:enjoy_player/core/presentation/relative_day_label.dart';
 import 'package:enjoy_player/core/theme/enjoy_icons.dart';
 import 'package:enjoy_player/core/theme/widgets/enjoy_card.dart';
@@ -83,9 +84,8 @@ class _PracticeHistoryRow extends StatelessWidget {
       case PracticeHistoryKind.dictation:
         return SettingsValuePill(label: '${number.format(entry.value)}%');
       case PracticeHistoryKind.recording:
-        final seconds = entry.value ~/ 1000;
         return SettingsValuePill(
-          label: l10n.progressDurationSeconds(seconds),
+          label: formatPracticeDuration(l10n, entry.value),
         );
       case PracticeHistoryKind.vocabularyReview:
         return null;
