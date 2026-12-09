@@ -41,6 +41,8 @@ import 'package:enjoy_player/features/player/domain/player_launch_request.dart';
 import 'package:enjoy_player/features/player/presentation/expanded_player_screen.dart';
 import 'package:enjoy_player/features/player/presentation/root_shell.dart';
 import 'package:enjoy_player/features/player/presentation/youtube_login_screen.dart';
+import 'package:enjoy_player/features/progress/presentation/mistakes_screen.dart';
+import 'package:enjoy_player/features/progress/presentation/progress_screen.dart';
 import 'package:enjoy_player/features/settings/domain/settings_search_entry.dart';
 import 'package:enjoy_player/features/settings/presentation/hotkeys_settings_screen.dart';
 import 'package:enjoy_player/features/settings/presentation/settings_screen.dart';
@@ -230,6 +232,18 @@ GoRouter appRouter(Ref ref) {
             name: 'youtube-login',
             path: '/youtube/login',
             builder: (context, state) => const YoutubeLoginScreen(),
+          ),
+          GoRoute(
+            name: 'progress',
+            path: '/progress',
+            builder: (context, state) => const ProgressScreen(),
+            routes: [
+              GoRoute(
+                name: 'progress-mistakes',
+                path: 'mistakes',
+                builder: (context, state) => const MistakesScreen(),
+              ),
+            ],
           ),
           GoRoute(
             name: 'craft',

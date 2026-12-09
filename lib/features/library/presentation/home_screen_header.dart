@@ -34,6 +34,7 @@ class _HomeHeader extends ConsumerWidget {
           ? greeting
           : l10n.homeGreetingNamed(greeting, firstName),
       trailing: _HomeHeaderActions(
+        onProgress: () => context.push('/progress'),
         onCraft: () => context.push('/craft'),
         onImport: (anchor) => showImportChooser(context, ref, anchor: anchor),
       ),
@@ -45,8 +46,14 @@ final RegExp _homeNameWhitespaceRegExp = RegExp(r'\s+');
 
 /// Home header trailing actions — Craft entry + Import.
 class _HomeHeaderActions extends ConsumerWidget {
-  const _HomeHeaderActions({required this.onCraft, required this.onImport});
+  const _HomeHeaderActions({
+    required this.onProgress,
+    required this.onCraft,
+    required this.onImport,
+  });
 
+  /// Opens the Progress board (streak, activity chart, accuracy).
+  final VoidCallback onProgress;
   final VoidCallback onCraft;
   final void Function(BuildContext? anchor) onImport;
 
@@ -68,6 +75,19 @@ class _HomeHeaderActions extends ConsumerWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
+        if (narrow)
+          EnjoyIconButton(
+            icon: EnjoyIcons.insights,
+            tooltip: l10n.progressTitle,
+            onPressed: onProgress,
+          )
+        else
+          EnjoyButton.secondary(
+            icon: EnjoyIcons.insights,
+            onPressed: onProgress,
+            child: Text(l10n.progressTitle),
+          ),
+        SizedBox(width: t.space8),
         OnboardingTarget(
           tipId: OnboardingTipId.homeCraft,
           onTargetAction: onCraft,
