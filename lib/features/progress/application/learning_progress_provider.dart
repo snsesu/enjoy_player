@@ -9,7 +9,6 @@ library;
 import 'package:drift/drift.dart' show ResultSetImplementation;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:enjoy_player/data/db/app_database.dart';
 import 'package:enjoy_player/data/db/app_database_provider.dart';
 import 'package:enjoy_player/features/auth/application/auth_controller.dart';
 import 'package:enjoy_player/features/progress/domain/learning_progress.dart';
@@ -38,42 +37,43 @@ SELECT CAST(v.at AS INTEGER) AS ts, 2 AS kind, 0 AS value
 /// Signed out, the app has no user database ([appDatabaseProvider] throws by
 /// design), so the board reports the empty snapshot instead of crashing — the
 /// screen renders the sign-in prompt from the auth state.
-final learningProgressProvider =
-    StreamProvider<LearningProgressSnapshot>((ref) {
-      final signedIn = ref.watch(authIsSignedInProvider);
-      if (!signedIn) {
-        return Stream<LearningProgressSnapshot>.value(
-          LearningProgressSnapshot.empty(now: DateTime.now()),
-        );
-      }
+final learningProgressProvider = StreamProvider<LearningProgressSnapshot>((
+  ref,
+) {
+  final signedIn = ref.watch(authIsSignedInProvider);
+  if (!signedIn) {
+    return Stream<LearningProgressSnapshot>.value(
+      LearningProgressSnapshot.empty(now: DateTime.now()),
+    );
+  }
 
-      final db = ref.watch(appDatabaseProvider);
-      return db
-          .customSelect(
-            _kActivitySql,
-            // Explicit element type: a mixed literal of three different
-            // table classes otherwise infers `Object` and fails to match
-            // drift's `Set<ResultSetImplementation>` parameter.
-            readsFrom: <ResultSetImplementation>{
-              db.recordings,
-              db.dictations,
-              db.vocabularyReviews,
-            },
-          )
-          .watch()
-          .map(
-            (rows) => buildLearningProgress(
-              events: [
-                for (final row in rows)
-                  PracticeActivityEvent(
-                    at: DateTime.fromMillisecondsSinceEpoch(
-                      row.read<int>('ts') * 1000,
-                    ),
-                    kind: PracticeActivityKind.values[row.read<int>('kind')],
-                    value: row.read<int>('value'),
-                  ),
-              ],
-              now: DateTime.now(),
-            ),
-          );
-    });
+  final db = ref.watch(appDatabaseProvider);
+  return db
+      .customSelect(
+        _kActivitySql,
+        // Explicit element type: a mixed literal of three different
+        // table classes otherwise infers `Object` and fails to match
+        // drift's `Set<ResultSetImplementation>` parameter.
+        readsFrom: <ResultSetImplementation>{
+          db.recordings,
+          db.dictations,
+          db.vocabularyReviews,
+        },
+      )
+      .watch()
+      .map(
+        (rows) => buildLearningProgress(
+          events: [
+            for (final row in rows)
+              PracticeActivityEvent(
+                at: DateTime.fromMillisecondsSinceEpoch(
+                  row.read<int>('ts') * 1000,
+                ),
+                kind: PracticeActivityKind.values[row.read<int>('kind')],
+                value: row.read<int>('value'),
+              ),
+          ],
+          now: DateTime.now(),
+        ),
+      );
+});

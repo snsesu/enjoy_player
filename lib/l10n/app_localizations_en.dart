@@ -2549,6 +2549,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsLanguageOptionNbNo => 'Norwegian (Bokmål)';
 
   @override
+  String get settingsLanguageOptionFa => 'Persian';
+
+  @override
   String get settingsLearningLanguageSubtitle =>
       'Default for Discover and import suggestions.';
 
@@ -4970,4 +4973,115 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get craftDeleteAction => 'Delete';
+
+  @override
+  String get progressTitle => 'Progress';
+
+  @override
+  String get progressStreakLabel => 'Day streak';
+
+  @override
+  String progressBestStreak(String days) {
+    return 'Best: $days';
+  }
+
+  @override
+  String get progressPracticeTime => 'Practice time';
+
+  @override
+  String get progressLast30Days => 'Last 30 days';
+
+  @override
+  String get progressRecordingsLabel => 'Recordings';
+
+  @override
+  String get progressDictationsLabel => 'Dictations';
+
+  @override
+  String get progressWordsReviewedLabel => 'Words reviewed';
+
+  @override
+  String get progressAccuracyTitle => 'Dictation accuracy';
+
+  @override
+  String get progressAccuracyEmpty =>
+      'Finish a dictation to see your accuracy.';
+
+  @override
+  String get progressActiveDays => 'Active days';
+
+  @override
+  String get progressEmptyTitle => 'No practice yet';
+
+  @override
+  String get progressEmptyHint =>
+      'Record a line, finish a dictation, or review a word, and your progress shows up here.';
+
+  @override
+  String get progressEmptyAction => 'Go to library';
+
+  @override
+  String get progressToday => 'Today';
+
+  @override
+  String progressDurationHoursMinutes(int hours, int minutes) {
+    final intl.NumberFormat hoursNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String hoursString = hoursNumberFormat.format(hours);
+    final intl.NumberFormat minutesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String minutesString = minutesNumberFormat.format(minutes);
+
+    return '${hoursString}h ${minutesString}m';
+  }
+
+  @override
+  String progressDurationMinutesSeconds(int minutes, int seconds) {
+    final intl.NumberFormat minutesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String minutesString = minutesNumberFormat.format(minutes);
+    final intl.NumberFormat secondsNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String secondsString = secondsNumberFormat.format(seconds);
+
+    return '${minutesString}m ${secondsString}s';
+  }
+
+  @override
+  String progressDurationSeconds(int seconds) {
+    final intl.NumberFormat secondsNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String secondsString = secondsNumberFormat.format(seconds);
+
+    return '${secondsString}s';
+  }
+
+  @override
+  String get progressHistoryTitle => 'Recent activity';
+
+  @override
+  String get progressHistoryRecording => 'Recording';
+
+  @override
+  String get progressHistoryDictation => 'Dictation';
+
+  @override
+  String get progressHistoryReview => 'Word review';
+
+  @override
+  String get progressMistakesTitle => 'Mistakes';
+
+  @override
+  String get progressMistakesHint =>
+      'Dictations you did not get fully right, newest first.';
+
+  @override
+  String get progressMistakesEmptyTitle => 'No mistakes to review';
+
+  @override
+  String get progressMistakesEmptyHint =>
+      'Finish a dictation and anything you miss will be listed here.';
+
+  @override
+  String get progressMistakesAction => 'Review mistakes';
 }

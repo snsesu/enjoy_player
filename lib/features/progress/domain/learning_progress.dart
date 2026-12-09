@@ -149,7 +149,10 @@ class LearningProgressSnapshot {
   static LearningProgressSnapshot empty({required DateTime now}) {
     final today = dayOf(now);
     return LearningProgressSnapshot(
-      days: [for (var i = kProgressWindowDays - 1; i >= 0; i--) PracticeDay(day: addDays(today, -i))],
+      days: [
+        for (var i = kProgressWindowDays - 1; i >= 0; i--)
+          PracticeDay(day: addDays(today, -i)),
+      ],
       streakDays: 0,
       longestStreakDays: 0,
       totalRecordingDurationMs: 0,
@@ -167,8 +170,7 @@ class LearningProgressSnapshot {
 const int kProgressWindowDays = 30;
 
 /// Local midnight of [value]'s calendar day.
-DateTime dayOf(DateTime value) =>
-    DateTime(value.year, value.month, value.day);
+DateTime dayOf(DateTime value) => DateTime(value.year, value.month, value.day);
 
 /// [day] shifted by [delta] calendar days (Dart normalizes month overflow).
 DateTime addDays(DateTime day, int delta) =>
@@ -221,8 +223,9 @@ LearningProgressSnapshot buildLearningProgress({
     }
   }
 
-  final activeDays = byDay.values.where((d) => d.hasActivity).map((d) => d.day).toList()
-    ..sort();
+  final activeDays =
+      byDay.values.where((d) => d.hasActivity).map((d) => d.day).toList()
+        ..sort();
 
   final window = <PracticeDay>[
     for (var i = windowDays - 1; i >= 0; i--)

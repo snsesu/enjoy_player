@@ -27,6 +27,5 @@ class PracticeHistoryEntry {
   final String label;
 
   /// A dictation that was not perfect — the mistakes review's filter.
-  bool get isMistake =>
-      kind == PracticeHistoryKind.dictation && value < 100;
+  bool get isMistake => kind == PracticeHistoryKind.dictation && value < 100;
 }

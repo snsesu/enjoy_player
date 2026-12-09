@@ -128,7 +128,7 @@ class _HistorySection extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final t = EnjoyThemeTokens.of(context);
     final all =
-        ref.watch(practiceHistoryProvider).valueOrNull ??
+        ref.watch(practiceHistoryProvider).value ??
         const <PracticeHistoryEntry>[];
     if (all.isEmpty) return const SizedBox.shrink();
     final entries = all.take(_previewCount).toList(growable: false);
@@ -211,7 +211,7 @@ class _StreakCard extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 22),
         child: Row(
           children: [
-            EnjoyIconTile(
+            const EnjoyIconTile(
               icon: EnjoyIcons.flame,
               tone: EnjoyIconTileTone.brand,
               size: 56,
@@ -234,10 +234,7 @@ class _StreakCard extends StatelessWidget {
                   const SizedBox(height: 2),
                   Text(
                     l10n.progressStreakLabel,
-                    style: tt.bodyMedium?.copyWith(
-                      fontSize: 14,
-                      color: t.ink2,
-                    ),
+                    style: tt.bodyMedium?.copyWith(fontSize: 14, color: t.ink2),
                   ),
                   const SizedBox(height: 6),
                   Text(
@@ -271,7 +268,7 @@ class _PracticeTimeCard extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 22),
         child: Row(
           children: [
-            EnjoyIconTile(
+            const EnjoyIconTile(
               icon: EnjoyIcons.waveform,
               tone: EnjoyIconTileTone.neutral,
               size: 56,
@@ -283,7 +280,10 @@ class _PracticeTimeCard extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    formatPracticeDuration(l10n, snapshot.totalRecordingDurationMs),
+                    formatPracticeDuration(
+                      l10n,
+                      snapshot.totalRecordingDurationMs,
+                    ),
                     style: enjoyDisplayStyle(
                       context,
                       size: 24,
@@ -294,10 +294,7 @@ class _PracticeTimeCard extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(
                     l10n.progressPracticeTime,
-                    style: tt.bodyMedium?.copyWith(
-                      fontSize: 14,
-                      color: t.ink2,
-                    ),
+                    style: tt.bodyMedium?.copyWith(fontSize: 14, color: t.ink2),
                   ),
                   const SizedBox(height: 6),
                   Text(
@@ -466,7 +463,7 @@ class _AccuracyCard extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 22),
         child: Row(
           children: [
-            EnjoyIconTile(
+            const EnjoyIconTile(
               icon: EnjoyIcons.target,
               tone: EnjoyIconTileTone.brand,
               size: 48,
@@ -479,10 +476,7 @@ class _AccuracyCard extends StatelessWidget {
                 children: [
                   Text(
                     l10n.progressAccuracyTitle,
-                    style: tt.bodyMedium?.copyWith(
-                      fontSize: 14,
-                      color: t.ink2,
-                    ),
+                    style: tt.bodyMedium?.copyWith(fontSize: 14, color: t.ink2),
                   ),
                   const SizedBox(height: 4),
                   Text(
@@ -490,15 +484,8 @@ class _AccuracyCard extends StatelessWidget {
                         ? l10n.progressAccuracyEmpty
                         : _percent(context, accuracy),
                     style: accuracy == null
-                        ? tt.bodySmall?.copyWith(
-                            fontSize: 12,
-                            color: t.ink3,
-                          )
-                        : enjoyDisplayStyle(
-                            context,
-                            size: 26,
-                            color: t.ink,
-                          ),
+                        ? tt.bodySmall?.copyWith(fontSize: 12, color: t.ink3)
+                        : enjoyDisplayStyle(context, size: 26, color: t.ink),
                   ),
                 ],
               ),

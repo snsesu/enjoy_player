@@ -111,7 +111,7 @@ TextStyle _display(
 }) {
   return TextStyle(
     fontFamily: kLiterataFamily,
-    fontFamilyFallback: [kVazirmatnFamily, ...kCjkSerifFallbacks],
+    fontFamilyFallback: const [kVazirmatnFamily, ...kCjkSerifFallbacks],
     fontSize: size,
     fontWeight: FontWeight.w500,
     height: height,

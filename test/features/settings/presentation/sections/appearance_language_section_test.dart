@@ -31,7 +31,10 @@ class _SeededPrefsCtrl extends AppPreferencesCtrl {
 
   @override
   Future<AppPreferencesState> build() async {
+    // Pin the display language so this test exercises the picker, not the
+    // first-run default (which is Persian now).
     return AppPreferencesState.initial.copyWith(
+      locale: const Locale('zh', 'CN'),
       learningLanguage: learningLanguage,
     );
   }

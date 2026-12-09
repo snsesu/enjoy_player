@@ -178,7 +178,7 @@ class _PracticePosterQuoteBlock extends StatelessWidget {
   static TextStyle _quoteMarkStyle(Color accent, {required double fontSize}) {
     return TextStyle(
       fontFamily: kLiterataFamily,
-      fontFamilyFallback: [kVazirmatnFamily, ...kCjkSerifFallbacks],
+      fontFamilyFallback: const [kVazirmatnFamily, ...kCjkSerifFallbacks],
       fontSize: fontSize,
       height: 1.0,
       fontWeight: FontWeight.w600,
@@ -193,7 +193,7 @@ class _PracticePosterQuoteBlock extends StatelessWidget {
   }) {
     return TextStyle(
       fontFamily: kLiterataFamily,
-      fontFamilyFallback: [kVazirmatnFamily, ...kCjkSerifFallbacks],
+      fontFamilyFallback: const [kVazirmatnFamily, ...kCjkSerifFallbacks],
       fontSize: fontSize,
       height: 1.35,
       fontWeight: fontWeight,

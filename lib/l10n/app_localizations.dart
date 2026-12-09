@@ -6,6 +6,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_en.dart';
+import 'app_localizations_fa.dart';
 import 'app_localizations_zh.dart';
 
 // ignore_for_file: type=lint
@@ -94,6 +95,7 @@ abstract class AppLocalizations {
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
+    Locale('fa'),
     Locale('zh', 'CN'),
     Locale('en'),
     Locale('zh'),
@@ -4707,6 +4709,12 @@ abstract class AppLocalizations {
   /// **'Norwegian (Bokmål)'**
   String get settingsLanguageOptionNbNo;
 
+  /// No description provided for @settingsLanguageOptionFa.
+  ///
+  /// In en, this message translates to:
+  /// **'Persian'**
+  String get settingsLanguageOptionFa;
+
   /// No description provided for @settingsLearningLanguageSubtitle.
   ///
   /// In en, this message translates to:
@@ -8939,6 +8947,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete'**
   String get craftDeleteAction;
+
+  /// Entry button + page title for the learning-progress dashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress'**
+  String get progressTitle;
+
+  /// Label under the consecutive-practice-days figure.
+  ///
+  /// In en, this message translates to:
+  /// **'Day streak'**
+  String get progressStreakLabel;
+
+  /// Best streak caption; the count is pre-formatted for the locale.
+  ///
+  /// In en, this message translates to:
+  /// **'Best: {days}'**
+  String progressBestStreak(String days);
+
+  /// Total time spent in pronunciation recordings.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice time'**
+  String get progressPracticeTime;
+
+  /// Caption on the daily activity chart.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 30 days'**
+  String get progressLast30Days;
+
+  /// No description provided for @progressRecordingsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Recordings'**
+  String get progressRecordingsLabel;
+
+  /// No description provided for @progressDictationsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Dictations'**
+  String get progressDictationsLabel;
+
+  /// No description provided for @progressWordsReviewedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Words reviewed'**
+  String get progressWordsReviewedLabel;
+
+  /// No description provided for @progressAccuracyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Dictation accuracy'**
+  String get progressAccuracyTitle;
+
+  /// No description provided for @progressAccuracyEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish a dictation to see your accuracy.'**
+  String get progressAccuracyEmpty;
+
+  /// No description provided for @progressActiveDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Active days'**
+  String get progressActiveDays;
+
+  /// No description provided for @progressEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No practice yet'**
+  String get progressEmptyTitle;
+
+  /// No description provided for @progressEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Record a line, finish a dictation, or review a word, and your progress shows up here.'**
+  String get progressEmptyHint;
+
+  /// No description provided for @progressEmptyAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to library'**
+  String get progressEmptyAction;
+
+  /// Label for the current day in the activity chart.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get progressToday;
+
+  /// No description provided for @progressDurationHoursMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours}h {minutes}m'**
+  String progressDurationHoursMinutes(int hours, int minutes);
+
+  /// No description provided for @progressDurationMinutesSeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes}m {seconds}s'**
+  String progressDurationMinutesSeconds(int minutes, int seconds);
+
+  /// No description provided for @progressDurationSeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'{seconds}s'**
+  String progressDurationSeconds(int seconds);
+
+  /// Heading over the newest practice rows on the Progress board.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent activity'**
+  String get progressHistoryTitle;
+
+  /// History row label for a pronunciation take.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording'**
+  String get progressHistoryRecording;
+
+  /// History row label for a dictation attempt.
+  ///
+  /// In en, this message translates to:
+  /// **'Dictation'**
+  String get progressHistoryDictation;
+
+  /// History row label for a vocabulary review.
+  ///
+  /// In en, this message translates to:
+  /// **'Word review'**
+  String get progressHistoryReview;
+
+  /// Page title for the mistakes review.
+  ///
+  /// In en, this message translates to:
+  /// **'Mistakes'**
+  String get progressMistakesTitle;
+
+  /// No description provided for @progressMistakesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Dictations you did not get fully right, newest first.'**
+  String get progressMistakesHint;
+
+  /// No description provided for @progressMistakesEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No mistakes to review'**
+  String get progressMistakesEmptyTitle;
+
+  /// No description provided for @progressMistakesEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish a dictation and anything you miss will be listed here.'**
+  String get progressMistakesEmptyHint;
+
+  /// Button on the Progress board opening the mistakes review.
+  ///
+  /// In en, this message translates to:
+  /// **'Review mistakes'**
+  String get progressMistakesAction;
 }
 
 class _AppLocalizationsDelegate
@@ -8952,7 +9122,7 @@ class _AppLocalizationsDelegate
 
   @override
   bool isSupported(Locale locale) =>
-      <String>['en', 'zh'].contains(locale.languageCode);
+      <String>['en', 'fa', 'zh'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -8975,6 +9145,8 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   switch (locale.languageCode) {
     case 'en':
       return AppLocalizationsEn();
+    case 'fa':
+      return AppLocalizationsFa();
     case 'zh':
       return AppLocalizationsZh();
   }

@@ -10,7 +10,6 @@ library;
 import 'package:drift/drift.dart' show ResultSetImplementation;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:enjoy_player/data/db/app_database.dart';
 import 'package:enjoy_player/data/db/app_database_provider.dart';
 import 'package:enjoy_player/features/auth/application/auth_controller.dart';
 import 'package:enjoy_player/features/progress/domain/practice_history_entry.dart';
@@ -33,39 +32,40 @@ LIMIT 200
 ''';
 
 /// Newest-first practice history used by the Progress board.
-final practiceHistoryProvider =
-    StreamProvider<List<PracticeHistoryEntry>>((ref) {
-      final signedIn = ref.watch(authIsSignedInProvider);
-      if (!signedIn) {
-        return Stream<List<PracticeHistoryEntry>>.value(
-          const <PracticeHistoryEntry>[],
-        );
-      }
+final practiceHistoryProvider = StreamProvider<List<PracticeHistoryEntry>>((
+  ref,
+) {
+  final signedIn = ref.watch(authIsSignedInProvider);
+  if (!signedIn) {
+    return Stream<List<PracticeHistoryEntry>>.value(
+      const <PracticeHistoryEntry>[],
+    );
+  }
 
-      final db = ref.watch(appDatabaseProvider);
-      return db
-          .customSelect(
-            _kHistorySql,
-            readsFrom: <ResultSetImplementation>{
-              db.recordings,
-              db.dictations,
-              db.vocabularyReviews,
-              db.vocabularyItems,
-            },
-          )
-          .watch()
-          .map(
-            (rows) => [
-              for (final row in rows)
-                PracticeHistoryEntry(
-                  id: row.read<String>('id'),
-                  kind: PracticeHistoryKind.values[row.read<int>('kind')],
-                  at: DateTime.fromMillisecondsSinceEpoch(
-                    row.read<int>('ts') * 1000,
-                  ),
-                  value: row.read<int>('value'),
-                  label: row.read<String?>('label') ?? '',
-                ),
-            ],
-          );
-    });
+  final db = ref.watch(appDatabaseProvider);
+  return db
+      .customSelect(
+        _kHistorySql,
+        readsFrom: <ResultSetImplementation>{
+          db.recordings,
+          db.dictations,
+          db.vocabularyReviews,
+          db.vocabularyItems,
+        },
+      )
+      .watch()
+      .map(
+        (rows) => [
+          for (final row in rows)
+            PracticeHistoryEntry(
+              id: row.read<String>('id'),
+              kind: PracticeHistoryKind.values[row.read<int>('kind')],
+              at: DateTime.fromMillisecondsSinceEpoch(
+                row.read<int>('ts') * 1000,
+              ),
+              value: row.read<int>('value'),
+              label: row.read<String?>('label') ?? '',
+            ),
+        ],
+      );
+});

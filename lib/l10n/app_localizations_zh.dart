@@ -2442,6 +2442,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsLanguageOptionNbNo => '挪威语（书面语）';
 
   @override
+  String get settingsLanguageOptionFa => '波斯语';
+
+  @override
   String get settingsLearningLanguageSubtitle => '用于发现页推荐和导入时的默认语言。';
 
   @override
@@ -4751,6 +4754,113 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get craftDeleteAction => '删除';
+
+  @override
+  String get progressTitle => '进度';
+
+  @override
+  String get progressStreakLabel => '连续天数';
+
+  @override
+  String progressBestStreak(String days) {
+    return '最长：$days';
+  }
+
+  @override
+  String get progressPracticeTime => '练习时长';
+
+  @override
+  String get progressLast30Days => '最近 30 天';
+
+  @override
+  String get progressRecordingsLabel => '录音';
+
+  @override
+  String get progressDictationsLabel => '听写';
+
+  @override
+  String get progressWordsReviewedLabel => '已复习单词';
+
+  @override
+  String get progressAccuracyTitle => '听写准确率';
+
+  @override
+  String get progressAccuracyEmpty => '完成一次听写即可查看准确率。';
+
+  @override
+  String get progressActiveDays => '活跃天数';
+
+  @override
+  String get progressEmptyTitle => '还没有练习记录';
+
+  @override
+  String get progressEmptyHint => '录制一句、完成一次听写或复习一个单词后，进度会显示在这里。';
+
+  @override
+  String get progressEmptyAction => '前往媒体库';
+
+  @override
+  String get progressToday => '今天';
+
+  @override
+  String progressDurationHoursMinutes(int hours, int minutes) {
+    final intl.NumberFormat hoursNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String hoursString = hoursNumberFormat.format(hours);
+    final intl.NumberFormat minutesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String minutesString = minutesNumberFormat.format(minutes);
+
+    return '$hoursString 小时 $minutesString 分';
+  }
+
+  @override
+  String progressDurationMinutesSeconds(int minutes, int seconds) {
+    final intl.NumberFormat minutesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String minutesString = minutesNumberFormat.format(minutes);
+    final intl.NumberFormat secondsNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String secondsString = secondsNumberFormat.format(seconds);
+
+    return '$minutesString 分 $secondsString 秒';
+  }
+
+  @override
+  String progressDurationSeconds(int seconds) {
+    final intl.NumberFormat secondsNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String secondsString = secondsNumberFormat.format(seconds);
+
+    return '$secondsString 秒';
+  }
+
+  @override
+  String get progressHistoryTitle => '最近活动';
+
+  @override
+  String get progressHistoryRecording => '录音';
+
+  @override
+  String get progressHistoryDictation => '听写';
+
+  @override
+  String get progressHistoryReview => '单词复习';
+
+  @override
+  String get progressMistakesTitle => '错题';
+
+  @override
+  String get progressMistakesHint => '没有完全答对的听写，按时间倒序。';
+
+  @override
+  String get progressMistakesEmptyTitle => '暂无需要复习的错题';
+
+  @override
+  String get progressMistakesEmptyHint => '完成一次听写后，答错的内容会显示在这里。';
+
+  @override
+  String get progressMistakesAction => '复习错题';
 }
 
 /// The translations for Chinese, as used in China (`zh_CN`).
@@ -6709,6 +6819,9 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get settingsLanguageOptionNbNo => '挪威语（书面语）';
+
+  @override
+  String get settingsLanguageOptionFa => '波斯语';
 
   @override
   String get settingsLearningLanguageSubtitle => '用于发现页推荐及导入时的默认语言。';
@@ -8734,4 +8847,111 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get craftDeleteAction => '删除';
+
+  @override
+  String get progressTitle => '进度';
+
+  @override
+  String get progressStreakLabel => '连续天数';
+
+  @override
+  String progressBestStreak(String days) {
+    return '最长：$days';
+  }
+
+  @override
+  String get progressPracticeTime => '练习时长';
+
+  @override
+  String get progressLast30Days => '最近 30 天';
+
+  @override
+  String get progressRecordingsLabel => '录音';
+
+  @override
+  String get progressDictationsLabel => '听写';
+
+  @override
+  String get progressWordsReviewedLabel => '已复习单词';
+
+  @override
+  String get progressAccuracyTitle => '听写准确率';
+
+  @override
+  String get progressAccuracyEmpty => '完成一次听写即可查看准确率。';
+
+  @override
+  String get progressActiveDays => '活跃天数';
+
+  @override
+  String get progressEmptyTitle => '还没有练习记录';
+
+  @override
+  String get progressEmptyHint => '录制一句、完成一次听写或复习一个单词后，进度会显示在这里。';
+
+  @override
+  String get progressEmptyAction => '前往媒体库';
+
+  @override
+  String get progressToday => '今天';
+
+  @override
+  String progressDurationHoursMinutes(int hours, int minutes) {
+    final intl.NumberFormat hoursNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String hoursString = hoursNumberFormat.format(hours);
+    final intl.NumberFormat minutesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String minutesString = minutesNumberFormat.format(minutes);
+
+    return '$hoursString 小时 $minutesString 分';
+  }
+
+  @override
+  String progressDurationMinutesSeconds(int minutes, int seconds) {
+    final intl.NumberFormat minutesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String minutesString = minutesNumberFormat.format(minutes);
+    final intl.NumberFormat secondsNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String secondsString = secondsNumberFormat.format(seconds);
+
+    return '$minutesString 分 $secondsString 秒';
+  }
+
+  @override
+  String progressDurationSeconds(int seconds) {
+    final intl.NumberFormat secondsNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String secondsString = secondsNumberFormat.format(seconds);
+
+    return '$secondsString 秒';
+  }
+
+  @override
+  String get progressHistoryTitle => '最近活动';
+
+  @override
+  String get progressHistoryRecording => '录音';
+
+  @override
+  String get progressHistoryDictation => '听写';
+
+  @override
+  String get progressHistoryReview => '单词复习';
+
+  @override
+  String get progressMistakesTitle => '错题';
+
+  @override
+  String get progressMistakesHint => '没有完全答对的听写，按时间倒序。';
+
+  @override
+  String get progressMistakesEmptyTitle => '暂无需要复习的错题';
+
+  @override
+  String get progressMistakesEmptyHint => '完成一次听写后，答错的内容会显示在这里。';
+
+  @override
+  String get progressMistakesAction => '复习错题';
 }
