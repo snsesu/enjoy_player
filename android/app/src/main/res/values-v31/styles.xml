@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 12+ (API 31) draws its own SplashScreen from the launch theme.
+         Without explicit attributes it falls back to the icon on a white
+         background, which re-introduced the white window the app is trying to
+         eliminate. These attributes make the system splash use the same dark
+         colour as every other startup surface. -->
+    <style name="LaunchTheme" parent="@android:style/Theme.Black.NoTitleBar">
+        <item name="android:windowSplashScreenBackground">@color/startup_background</item>
+        <item name="android:windowBackground">@drawable/launch_background</item>
+    </style>
+</resources>

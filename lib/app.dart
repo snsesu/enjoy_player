@@ -21,6 +21,7 @@ import 'package:enjoy_player/core/layout/constrained_app_viewport.dart';
 import 'package:enjoy_player/core/logging/log.dart';
 import 'package:enjoy_player/core/recovery/recovery_actions.dart';
 import 'package:enjoy_player/core/recovery/recovery_surface.dart';
+import 'package:enjoy_player/core/recovery/startup_failure_surface.dart';
 import 'package:enjoy_player/core/riverpod/async_value_x.dart';
 import 'package:enjoy_player/core/window/desktop_window.dart';
 import 'package:enjoy_player/core/notices/app_notice.dart';
@@ -211,14 +212,28 @@ class _EnjoyAppState extends ConsumerState<EnjoyApp>
                 return ref.read(recoveryResetResultProvider.future);
               },
             )
-          : ConstrainedAppViewport(
-              child: Scaffold(
-                body: Center(
-                  child: Text(
-                    AppLocalizations.of(context)!.errorGenericLoadFailed,
+          // `context` here is `_EnjoyAppState`'s own context — above the
+          // MaterialApp this method returns. Resolving localizations from it
+          // returns null and used to crash the whole app into a blank window
+          // for any non-database startup failure. Resolve inside the new
+          // MaterialApp via [Builder] instead.
+          : Builder(
+              builder: (innerContext) {
+                final l10n = AppLocalizations.of(innerContext);
+                if (l10n == null) {
+                  return StartupFailureSurface(
+                    title: 'Something went wrong',
+                    message: error.toString(),
+                    hint:
+                        'Take a screenshot of this screen before restarting the app.',
+                  );
+                }
+                return ConstrainedAppViewport(
+                  child: Scaffold(
+                    body: Center(child: Text(l10n.errorGenericLoadFailed)),
                   ),
-                ),
-              ),
+                );
+              },
             ),
     );
   }
@@ -291,7 +306,6 @@ class _EnjoyAppState extends ConsumerState<EnjoyApp>
       });
     });
 
-    final router = ref.watch(appRouterProvider);
     final prefsProj = ref.watch(
       appPreferencesCtrlProvider.select((async) {
         final v = async.valueOrNull;
@@ -340,7 +354,11 @@ class _EnjoyAppState extends ConsumerState<EnjoyApp>
     }
 
     return _routerBranch(
-      router: router,
+      // Watched only here: building the router is *not* a prerequisite for the
+      // loading/error branches. Watching it first meant a router failure took
+      // out the skeleton too — the app then had no first screen at all, which
+      // is exactly the "white window" class of failure.
+      router: ref.watch(appRouterProvider),
       theme: lightTheme,
       darkTheme: darkTheme,
       themeMode: themeMode,

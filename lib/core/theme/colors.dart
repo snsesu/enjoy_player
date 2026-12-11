@@ -220,4 +220,14 @@ abstract final class AppColors {
       shadow: const Color(0xFF000000),
     );
   }
+
+  // --- Last-resort startup-failure surface `StartupFailureSurface` ---
+  //
+  // That widget must paint when there is no Theme, MediaQuery, Directionality
+  // or Localizations ancestor (the app failing before/above MaterialApp), so
+  // it cannot read the color scheme. The palette still lives here (ADR-0089
+  // §1) instead of as literals at the call site.
+  static const startupFailureBackground = Color(0xFF111114);
+  static const startupFailureForeground = Color(0xFFF3F3F6);
+  static const startupFailureMuted = Color(0xFFB9B9C3);
 }

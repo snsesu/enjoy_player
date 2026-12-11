@@ -1,4 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="ic_launcher_background">#FFFFFF</color>
+    <!-- Must stay equal to AppColors.startupFailureBackground (#111114).
+         The window behind Flutter is this colour from Activity creation until
+         the first Flutter frame is presented, so it must never be white: white
+         is indistinguishable from "the engine never painted", which is exactly
+         the bug this colour was introduced to make diagnosable. -->
+    <color name="startup_background">#FF111114</color>
 </resources>
